@@ -1,0 +1,400 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 28px;
+  color: #102a43;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(39, 125, 245, 0.12), transparent 28%),
+    linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+}
+
+.topology-board {
+  min-height: calc(100vh - 56px);
+  overflow: hidden;
+  border: 1px solid #d7e8fb;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 70px rgba(25, 89, 152, 0.13);
+}
+
+.board-header {
+  padding: 26px 30px 0;
+}
+
+.board-header p,
+.layer-header p {
+  margin: 0 0 8px;
+  color: #1d6fd1;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.board-header h1,
+.layer-header h2 {
+  margin: 0;
+  color: #0f2f57;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.board-header h1 {
+  font-size: 32px;
+}
+
+.board-header span {
+  display: block;
+  margin-top: 10px;
+  color: #55708f;
+  font-size: 15px;
+}
+
+.topology-svg {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 166px);
+  min-height: 600px;
+  touch-action: none;
+}
+
+.arrow-blue {
+  fill: #1f74d5;
+}
+
+.arrow-red {
+  fill: #df2f3f;
+}
+
+.edge-path {
+  fill: none;
+  stroke: #1f74d5;
+  stroke-linecap: round;
+  opacity: 0.08;
+  filter: none;
+  pointer-events: none;
+}
+
+.edge-hit-area {
+  fill: none;
+  stroke: transparent;
+  stroke-linecap: round;
+  stroke-width: 12;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+.edge-error .edge-path {
+  stroke: #df2f3f;
+  opacity: 0.32;
+  filter: none;
+}
+
+.edge-focused .edge-path {
+  opacity: 0.62;
+  stroke-width: 1.35;
+}
+
+.edge-selected .edge-path {
+  opacity: 0.86;
+  stroke-width: 1.65;
+}
+
+.edge-dimmed .edge-path {
+  opacity: 0.035;
+}
+
+.edge-label text {
+  fill: #184a80;
+  font-size: 10px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  text-anchor: middle;
+}
+
+.edge-error .edge-label text {
+  fill: #ba1f2d;
+}
+
+.instance-edge-layer .edge-item {
+  pointer-events: stroke;
+}
+
+.cluster-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.group-title {
+  fill: #0f2f57;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.group-subtitle {
+  fill: #55708f;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.instance-node {
+  color: #1f74d5;
+  cursor: grab;
+}
+
+.instance-node:active {
+  cursor: grabbing;
+}
+
+.cluster-node-icon {
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(20, 88, 154, 0.16));
+}
+
+.instance-node.instance-error {
+  color: #df2f3f;
+}
+
+.instance-node.instance-error .cluster-node-icon {
+  filter:
+    hue-rotate(145deg)
+    saturate(1.85)
+    brightness(0.98)
+    drop-shadow(0 3px 5px rgba(190, 31, 45, 0.24));
+}
+
+.instance-node text {
+  fill: #315d8c;
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+  letter-spacing: 0;
+}
+
+.instance-node:hover {
+  color: #0c5db9;
+}
+
+.instance-node.instance-active {
+  color: #0b63ce;
+}
+
+.instance-node.instance-error:hover,
+.instance-node.instance-error.instance-active {
+  color: #c82434;
+}
+
+.layer-dialog {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(6, 29, 55, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.layer-panel {
+  width: min(940px, 100%);
+  max-height: min(86vh, 820px);
+  overflow: auto;
+  border: 1px solid #c9def5;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 30px 90px rgba(7, 38, 74, 0.28);
+}
+
+.layer-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 26px;
+  border-bottom: 1px solid #d9e9fb;
+  background: #ffffff;
+}
+
+.layer-header h2 {
+  font-size: 24px;
+}
+
+.layer-header small {
+  display: block;
+  margin-top: 8px;
+  color: #55708f;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.layer-header span {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #e8f4ff;
+  color: #1d6fd1;
+  font-weight: 900;
+}
+
+.layer-header .error-badge {
+  background: #ffe8eb;
+  color: #c82434;
+}
+
+.layer-stack {
+  display: grid;
+  gap: 16px;
+  padding: 24px 26px 28px;
+}
+
+.business-layer {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 2px solid #b8d8fa;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef7ff 100%);
+}
+
+.business-layer.layer-error {
+  border-color: #df2f3f;
+  background: #fff4f5;
+}
+
+.layer-main {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+.layer-main strong,
+.child-layer strong {
+  color: #0f2f57;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.layer-main span,
+.child-layer span {
+  justify-self: end;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f74d5;
+  font-weight: 900;
+}
+
+.layer-error .layer-main span,
+.child-layer.layer-error span {
+  color: #df2f3f;
+}
+
+.layer-main small {
+  grid-column: 1 / -1;
+  color: #55708f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.child-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.layer-nested .child-grid {
+  padding: 14px;
+  border: 1px dashed #8bbff5;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.child-layer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 68px;
+  padding: 14px;
+  border: 1px solid #cfe4fb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.child-layer.layer-error {
+  border-color: #df2f3f;
+  background: #fff8f8;
+}
+
+.node-tooltip {
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  gap: 4px;
+  min-width: 116px;
+  padding: 9px 11px;
+  border: 1px solid #b8d8fa;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 30px rgba(7, 38, 74, 0.18);
+  color: #0f2f57;
+  pointer-events: none;
+}
+
+.node-tooltip strong {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.node-tooltip span {
+  color: #55708f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    padding: 14px;
+  }
+
+  .board-header {
+    padding: 20px 18px 0;
+  }
+
+  .board-header h1 {
+    font-size: 25px;
+  }
+
+  .topology-svg {
+    height: 620px;
+  }
+
+  .layer-dialog {
+    padding: 14px;
+  }
+
+  .layer-header {
+    flex-direction: column;
+  }
+
+  .layer-main,
+  .child-grid,
+  .child-layer {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-main span,
+  .child-layer span {
+    justify-self: start;
+  }
+}

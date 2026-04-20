@@ -1,0 +1,152 @@
+<main class="page-shell">
+  <section class="topology-board">
+    <header class="board-header">
+      <p>集群网络拓扑</p>
+      <h1>A / B / C 节点实例拓扑图</h1>
+      <span>A、B为集群节点，可包含大量实例；C为主备节点，固定包含2个实例。曲线表示组件类型之间的聚合链路权重。</span>
+    </header>
+
+    <svg
+      class="topology-svg"
+      [attr.viewBox]="viewBox"
+      role="img"
+      aria-label="A B C集群实例网络拓扑图"
+      (click)="clearEdgeSelection()"
+      (pointermove)="dragNode($event)"
+      (pointerup)="endNodeDrag()"
+      (pointerleave)="endNodeDrag()"
+    >
+      <defs>
+        <marker id="edge-arrow-blue" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+          <path d="M2,2 L12,7 L2,12 Z" class="arrow-blue"></path>
+        </marker>
+        <marker id="edge-arrow-red" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto">
+          <path d="M2,2 L12,7 L2,12 Z" class="arrow-red"></path>
+        </marker>
+        <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1b4d89" flood-opacity="0.18"></feDropShadow>
+        </filter>
+      </defs>
+
+      <g class="edge-layer instance-edge-layer">
+        <g
+          *ngFor="let edge of displayEdges; trackBy: trackEdge"
+          class="edge-item"
+          [class.edge-error]="edge.status === 'error'"
+          [class.edge-focused]="isConnectedEdge(edge) || isSelectedEdge(edge)"
+          [class.edge-selected]="isSelectedEdge(edge)"
+          [class.edge-dimmed]="isEdgeDimmed(edge)"
+          (click)="selectEdge($event, edge)"
+        >
+          <path
+            class="edge-path"
+            [attr.d]="edgePath(edge)"
+            [attr.stroke-width]="0.35 + edge.weight * 0.55"
+            [attr.marker-end]="edge.status === 'error' ? 'url(#edge-arrow-red)' : 'url(#edge-arrow-blue)'"
+          ></path>
+          <path
+            class="edge-hit-area"
+            [attr.d]="edgePath(edge)"
+          ></path>
+          <g
+            *ngIf="shouldShowEdgeLabel(edge)"
+            class="edge-label"
+            [attr.transform]="'translate(' + edgeLabelX(edge) + ',' + edgeLabelY(edge) + ')'"
+          >
+            <text y="4">{{ weightText(edge.weight) }}</text>
+          </g>
+        </g>
+      </g>
+
+      <g class="group-layer">
+        <g
+          *ngFor="let group of groups; trackBy: trackGroup"
+          class="cluster-group"
+          [class.group-error]="group.status === 'error'"
+          (click)="openGroup(group)"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="group.title + group.subtitle"
+        >
+          <g class="node-grid">
+            <g
+              *ngFor="let node of group.nodes; trackBy: trackNode"
+              class="instance-node"
+              [class.instance-error]="node.status === 'error'"
+              [class.instance-active]="node.id === focusedNodeId"
+              [attr.transform]="'translate(' + node.x + ',' + node.y + ')'"
+              (pointerdown)="startNodeDrag($event, group, node)"
+              (click)="handleInstanceClick($event, group, node)"
+              (pointerenter)="focusedNodeId = node.id; showNodeTooltip($event, node)"
+              (pointermove)="moveNodeTooltip($event)"
+              (pointerleave)="clearNodeFocus()"
+            >
+              <image class="cluster-node-icon" [attr.href]="nodeIconPath" x="-16" y="-16" width="32" height="32"></image>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <section class="layer-dialog" *ngIf="selectedGroup" (click)="closeLayerPanel()">
+    <article class="layer-panel" (click)="$event.stopPropagation()">
+      <header class="layer-header">
+        <div>
+          <p>节点内业务流分层</p>
+          <h2>
+            {{ selectedInstance?.name || selectedGroup.title }}：{{ selectedGroup.subtitle }}
+          </h2>
+          <small>
+            {{ selectedGroup.type }} / 共{{ selectedGroup.count }}个节点
+            <ng-container *ngIf="selectedInstance">
+              / 当前负载 {{ selectedInstance.load }}%
+              / 模块最大权重 {{ weightText(selectedInstance.maxModuleWeight) }}
+            </ng-container>
+          </small>
+        </div>
+        <span [class.error-badge]="(selectedInstance?.status || selectedGroup.status) === 'error'">
+          {{ (selectedInstance?.status || selectedGroup.status) === 'error' ? '异常关注' : '运行正常' }}
+        </span>
+      </header>
+
+      <div class="layer-stack">
+        <section
+          *ngFor="let layer of selectedLayers; trackBy: trackLayer"
+          class="business-layer"
+          [class.layer-error]="layer.status === 'error'"
+          [class.layer-split]="layer.layout === 'split'"
+          [class.layer-nested]="layer.layout === 'nested'"
+        >
+          <div class="layer-main">
+            <strong>{{ layer.name }}</strong>
+            <span>权重 {{ weightText(layer.weight) }}</span>
+            <small>{{ layer.note }}</small>
+          </div>
+
+          <div class="child-grid" *ngIf="layer.children?.length">
+            <div
+              *ngFor="let child of layer.children; trackBy: trackLayer"
+              class="child-layer"
+              [class.layer-error]="child.status === 'error'"
+            >
+              <strong>{{ child.name }}</strong>
+              <span>权重 {{ weightText(child.weight) }}</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <div
+    class="node-tooltip"
+    *ngIf="hoveredInstance"
+    [style.left.px]="tooltipX"
+    [style.top.px]="tooltipY"
+  >
+    <strong>{{ hoveredInstance.name }}</strong>
+    <span>负载 {{ hoveredInstance.load }}%</span>
+    <span>模块最大权重 {{ weightText(hoveredInstance.maxModuleWeight) }}</span>
+  </div>
+</main>
