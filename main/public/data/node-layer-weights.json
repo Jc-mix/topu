@@ -1,0 +1,296 @@
+{
+  "A-001": {
+    "a-external-network": 0.64,
+    "a-software": 0.68,
+    "a-forward": 0.93
+  },
+  "A-002": {
+    "a-external-network": 0.57,
+    "a-software": 0.97,
+    "a-forward": 0.8
+  },
+  "A-003": {
+    "a-external-network": 0.78,
+    "a-software": 0.73,
+    "a-forward": 0.97
+  },
+  "A-004": {
+    "a-external-network": 0.62,
+    "a-software": 0.92,
+    "a-forward": 0.85
+  },
+  "A-005": {
+    "a-external-network": 0.73,
+    "a-software": 0.78,
+    "a-forward": 0.97
+  },
+  "A-006": {
+    "a-external-network": 0.52,
+    "a-software": 0.87,
+    "a-forward": 0.9
+  },
+  "A-007": {
+    "a-external-network": 0.68,
+    "a-software": 0.64,
+    "a-forward": 0.97
+  },
+  "A-008": {
+    "a-external-network": 0.53,
+    "a-software": 0.82,
+    "a-forward": 0.76
+  },
+  "A-009": {
+    "a-external-network": 0.82,
+    "a-software": 0.69,
+    "a-forward": 0.92
+  },
+  "A-010": {
+    "a-external-network": 0.58,
+    "a-software": 0.96,
+    "a-forward": 0.81
+  },
+  "A-011": {
+    "a-external-network": 0.77,
+    "a-software": 0.74,
+    "a-forward": 0.97
+  },
+  "A-012": {
+    "a-external-network": 0.63,
+    "a-software": 0.91,
+    "a-forward": 0.86
+  },
+  "A-013": {
+    "a-external-network": 0.72,
+    "a-software": 0.79,
+    "a-forward": 0.97
+  },
+  "A-014": {
+    "a-external-network": 0.52,
+    "a-software": 0.86,
+    "a-forward": 0.72
+  },
+  "A-015": {
+    "a-external-network": 0.67,
+    "a-software": 0.65,
+    "a-forward": 0.96
+  },
+  "A-016": {
+    "a-external-network": 0.54,
+    "a-software": 0.81,
+    "a-forward": 0.77
+  },
+  "A-017": {
+    "a-external-network": 0.81,
+    "a-software": 0.7,
+    "a-forward": 0.91
+  },
+  "A-018": {
+    "a-external-network": 0.59,
+    "a-software": 0.95,
+    "a-forward": 0.82
+  },
+  "A-019": {
+    "a-external-network": 0.76,
+    "a-software": 0.75,
+    "a-forward": 0.97
+  },
+  "A-020": {
+    "a-external-network": 0.64,
+    "a-software": 0.9,
+    "a-forward": 0.87
+  },
+  "B-001": {
+    "b-flow": 0.74,
+    "b-software": 0.7,
+    "b-io": 0.72,
+    "b-store": 0.52
+  },
+  "B-002": {
+    "b-flow": 0.67,
+    "b-software": 0.97,
+    "b-io": 0.59,
+    "b-store": 0.6
+  },
+  "B-003": {
+    "b-flow": 0.88,
+    "b-software": 0.75,
+    "b-io": 0.86,
+    "b-store": 0.52
+  },
+  "B-004": {
+    "b-flow": 0.72,
+    "b-software": 0.94,
+    "b-io": 0.64,
+    "b-store": 0.74
+  },
+  "B-005": {
+    "b-flow": 0.83,
+    "b-software": 0.8,
+    "b-io": 0.81,
+    "b-store": 0.54
+  },
+  "B-006": {
+    "b-flow": 0.58,
+    "b-software": 0.89,
+    "b-io": 0.69,
+    "b-store": 0.69
+  },
+  "B-007": {
+    "b-flow": 0.78,
+    "b-software": 0.66,
+    "b-io": 0.76,
+    "b-store": 0.52
+  },
+  "B-008": {
+    "b-flow": 0.63,
+    "b-software": 0.84,
+    "b-io": 0.55,
+    "b-store": 0.64
+  },
+  "B-009": {
+    "b-flow": 0.92,
+    "b-software": 0.71,
+    "b-io": 0.71,
+    "b-store": 0.52
+  },
+  "B-010": {
+    "b-flow": 0.68,
+    "b-software": 0.97,
+    "b-io": 0.6,
+    "b-store": 0.59
+  },
+  "B-011": {
+    "b-flow": 0.87,
+    "b-software": 0.76,
+    "b-io": 0.85,
+    "b-store": 0.52
+  },
+  "B-012": {
+    "b-flow": 0.73,
+    "b-software": 0.93,
+    "b-io": 0.65,
+    "b-store": 0.73
+  },
+  "B-013": {
+    "b-flow": 0.82,
+    "b-software": 0.81,
+    "b-io": 0.8,
+    "b-store": 0.55
+  },
+  "B-014": {
+    "b-flow": 0.59,
+    "b-software": 0.88,
+    "b-io": 0.52,
+    "b-store": 0.68
+  },
+  "B-015": {
+    "b-flow": 0.77,
+    "b-software": 0.67,
+    "b-io": 0.75,
+    "b-store": 0.52
+  },
+  "B-016": {
+    "b-flow": 0.64,
+    "b-software": 0.83,
+    "b-io": 0.56,
+    "b-store": 0.63
+  },
+  "B-017": {
+    "b-flow": 0.91,
+    "b-software": 0.72,
+    "b-io": 0.7,
+    "b-store": 0.52
+  },
+  "B-018": {
+    "b-flow": 0.69,
+    "b-software": 0.97,
+    "b-io": 0.61,
+    "b-store": 0.58
+  },
+  "B-019": {
+    "b-flow": 0.86,
+    "b-software": 0.77,
+    "b-io": 0.84,
+    "b-store": 0.52
+  },
+  "B-020": {
+    "b-flow": 0.74,
+    "b-software": 0.92,
+    "b-io": 0.66,
+    "b-store": 0.72
+  },
+  "B-021": {
+    "b-flow": 0.81,
+    "b-software": 0.63,
+    "b-io": 0.79,
+    "b-store": 0.56
+  },
+  "B-022": {
+    "b-flow": 0.6,
+    "b-software": 0.87,
+    "b-io": 0.52,
+    "b-store": 0.67
+  },
+  "B-023": {
+    "b-flow": 0.76,
+    "b-software": 0.68,
+    "b-io": 0.74,
+    "b-store": 0.52
+  },
+  "B-024": {
+    "b-flow": 0.65,
+    "b-software": 0.82,
+    "b-io": 0.57,
+    "b-store": 0.62
+  },
+  "B-025": {
+    "b-flow": 0.9,
+    "b-software": 0.73,
+    "b-io": 0.69,
+    "b-store": 0.52
+  },
+  "B-026": {
+    "b-flow": 0.7,
+    "b-software": 0.96,
+    "b-io": 0.62,
+    "b-store": 0.76
+  },
+  "B-027": {
+    "b-flow": 0.85,
+    "b-software": 0.78,
+    "b-io": 0.83,
+    "b-store": 0.52
+  },
+  "B-028": {
+    "b-flow": 0.56,
+    "b-software": 0.91,
+    "b-io": 0.67,
+    "b-store": 0.71
+  },
+  "B-029": {
+    "b-flow": 0.8,
+    "b-software": 0.64,
+    "b-io": 0.78,
+    "b-store": 0.57
+  },
+  "B-030": {
+    "b-flow": 0.61,
+    "b-software": 0.86,
+    "b-io": 0.53,
+    "b-store": 0.66
+  },
+  "C-001": {
+    "c-flow": 0.74,
+    "c-software": 0.7,
+    "c-transaction": 0.96,
+    "c-io": 0.63,
+    "c-store": 0.95
+  },
+  "C-002": {
+    "c-flow": 0.67,
+    "c-software": 0.97,
+    "c-transaction": 0.83,
+    "c-io": 0.79,
+    "c-store": 0.76
+  }
+}

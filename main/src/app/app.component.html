@@ -3,14 +3,14 @@
     <header class="board-header">
       <p>集群网络拓扑</p>
       <h1>A / B / C 节点实例拓扑图</h1>
-      <span>A、B为集群节点，可包含大量实例；C为主备节点，固定包含2个实例。曲线表示组件类型之间的聚合链路权重。</span>
+      <span>A、B 为集群节点，C 为主备节点，连线表示节点之间的关联关系与权重。</span>
     </header>
 
     <svg
       class="topology-svg"
       [attr.viewBox]="viewBox"
       role="img"
-      aria-label="A B C集群实例网络拓扑图"
+      aria-label="A B C 集群实例网络拓扑图"
       (click)="clearEdgeSelection()"
       (pointermove)="dragNode($event)"
       (pointerup)="endNodeDrag()"
@@ -44,10 +44,7 @@
             [attr.stroke-width]="0.35 + edge.weight * 0.55"
             [attr.marker-end]="edge.status === 'error' ? 'url(#edge-arrow-red)' : 'url(#edge-arrow-blue)'"
           ></path>
-          <path
-            class="edge-hit-area"
-            [attr.d]="edgePath(edge)"
-          ></path>
+          <path class="edge-hit-area" [attr.d]="edgePath(edge)"></path>
           <g
             *ngIf="shouldShowEdgeLabel(edge)"
             class="edge-label"
@@ -93,21 +90,8 @@
     <article class="layer-panel" (click)="$event.stopPropagation()">
       <header class="layer-header">
         <div>
-          <p>节点内业务流分层</p>
-          <h2>
-            {{ selectedInstance?.name || selectedGroup.title }}：{{ selectedGroup.subtitle }}
-          </h2>
-          <small>
-            {{ selectedGroup.type }} / 共{{ selectedGroup.count }}个节点
-            <ng-container *ngIf="selectedInstance">
-              / 当前负载 {{ selectedInstance.load }}%
-              / 模块最大权重 {{ weightText(selectedInstance.maxModuleWeight) }}
-            </ng-container>
-          </small>
+          <h2>{{ selectedInstance?.name || selectedGroup.title }}</h2>
         </div>
-        <span [class.error-badge]="(selectedInstance?.status || selectedGroup.status) === 'error'">
-          {{ (selectedInstance?.status || selectedGroup.status) === 'error' ? '异常关注' : '运行正常' }}
-        </span>
       </header>
 
       <div class="layer-stack">

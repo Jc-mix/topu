@@ -75,6 +75,8 @@ interface MockTopologyData {
   edges: MockTopologyEdge[];
 }
 
+type NodeLayerWeightMap = Record<string, Record<string, number>>;
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -88,6 +90,7 @@ export class AppComponent implements OnInit {
   private readonly moduleWeightLimit = 0.9;
   groups: TopologyGroup[] = [];
   edges: InstanceEdge[] = [];
+  nodeLayerWeights: NodeLayerWeightMap = {};
 
   selectedGroup: TopologyGroup | null = null;
   selectedInstance: NodeInstance | null = null;
@@ -113,7 +116,7 @@ export class AppComponent implements OnInit {
     }
 
     const layers = this.selectedInstance
-      ? this.selectedGroup.layers.map((layer, index) => this.layerForSelectedInstance(layer, index))
+      ? this.selectedGroup.layers.map((layer) => this.layerForSelectedInstance(layer))
       : this.selectedGroup.layers;
 
     return layers.map((layer) => this.normalizeLayerStatus(layer));
@@ -320,43 +323,48 @@ export class AppComponent implements OnInit {
     };
   }
 
-  private layerForSelectedInstance(layer: BusinessLayer, layerIndex: number): BusinessLayer {
+  private layerForSelectedInstance(layer: BusinessLayer): BusinessLayer {
     if (!this.selectedGroup || !this.selectedInstance) {
       return layer;
     }
 
-    const isHotLayer = layerIndex === this.hotLayerIndexForGroup(this.selectedGroup.id);
-    const weight = isHotLayer
-      ? this.selectedInstance.maxModuleWeight
-      : this.nonCriticalLayerWeight(layer.weight, layerIndex);
+    if (this.selectedGroup.id === 'group-a' && layer.id === 'a-forward') {
+      return this.forwardLayerForSelectedANode(layer, this.selectedInstance.id);
+    }
+
+    return this.applyNodeLayerWeights(layer, this.selectedInstance.id);
+  }
+
+  private forwardLayerForSelectedANode(layer: BusinessLayer, nodeId: string): BusinessLayer {
+    const forwardingEdges = this.edges.filter((edge) => edge.source === nodeId && (edge.label === 'A-B' || edge.label === 'A-C'));
+    const maxWeight = forwardingEdges.length
+      ? Math.max(...forwardingEdges.map((edge) => edge.weight))
+      : this.layerWeightForNode(nodeId, layer.id, layer.name, layer.weight);
 
     return {
       ...layer,
-      weight,
-      children: layer.children?.map((child, childIndex) => ({
-        ...child,
-        weight: isHotLayer && childIndex === 0
-          ? this.selectedInstance?.maxModuleWeight ?? child.weight
-          : this.nonCriticalLayerWeight(child.weight, childIndex + layerIndex + 1)
+      weight: this.layerWeightForNode(nodeId, layer.id, layer.name, maxWeight),
+      children: forwardingEdges.map((edge) => ({
+        id: `forward-${edge.id}`,
+        name: `${edge.source} -> ${edge.target}`,
+        weight: edge.weight,
+        status: edge.weight > this.moduleWeightLimit ? 'error' : 'normal',
+        layout: 'full' as LayerLayout,
+        note: edge.label === 'A-B' ? '集群内转发' : '主备链路转发'
       }))
     };
   }
 
-  private hotLayerIndexForGroup(groupId: GroupId): number {
-    if (groupId === 'group-b') {
-      return 1;
-    }
-
-    if (groupId === 'group-c') {
-      return 2;
-    }
-
-    return 0;
+  private applyNodeLayerWeights(layer: BusinessLayer, nodeId: string): BusinessLayer {
+    return {
+      ...layer,
+      weight: this.layerWeightForNode(nodeId, layer.id, layer.name, layer.weight),
+      children: layer.children?.map((child) => this.applyNodeLayerWeights(child, nodeId))
+    };
   }
 
-  private nonCriticalLayerWeight(weight: number, offset: number): number {
-    const adjustedWeight = weight - 0.08 + ((offset * 3) % 7) / 100;
-    return Math.min(0.89, Math.max(0.52, adjustedWeight));
+  private layerWeightForNode(nodeId: string, layerId: string, layerName: string, fallbackWeight: number): number {
+    return this.nodeLayerWeights[nodeId]?.[layerId] ?? this.nodeLayerWeights[nodeId]?.[layerName] ?? fallbackWeight;
   }
 
   trackGroup(_: number, group: TopologyGroup): string {
@@ -398,16 +406,31 @@ export class AppComponent implements OnInit {
 
   private async loadTopologyData(): Promise<void> {
     try {
-      const response = await fetch('/data/topology.json');
-      if (!response.ok) {
-        throw new Error(`Failed to load topology data: ${response.status}`);
+      const topologyResponse = await fetch('/data/topology.json');
+
+      if (!topologyResponse.ok) {
+        throw new Error(`Failed to load topology data: ${topologyResponse.status}`);
       }
 
-      const topologyData = await response.json() as MockTopologyData;
+      const topologyData = await topologyResponse.json() as MockTopologyData;
+      this.nodeLayerWeights = await this.loadNodeLayerWeights();
       this.groups = this.createGroups(topologyData.nodes);
       this.edges = this.createInstanceEdges(topologyData.edges);
     } catch (error) {
       console.error(error);
+    }
+  }
+
+  private async loadNodeLayerWeights(): Promise<NodeLayerWeightMap> {
+    try {
+      const response = await fetch('/data/node-layer-weights.json');
+      if (!response.ok) {
+        return {};
+      }
+
+      return await response.json() as NodeLayerWeightMap;
+    } catch {
+      return {};
     }
   }
 
@@ -593,11 +616,7 @@ export class AppComponent implements OnInit {
         weight: 0.84,
         status: 'normal',
         layout: 'nested',
-        note: '完成协议解析、鉴权、路由决策',
-        children: [
-          { id: 'a-auth', name: '请求校验', weight: 0.78, status: 'normal', layout: 'full', note: '基础校验' },
-          { id: 'a-route', name: '服务路由', weight: 0.88, status: 'normal', layout: 'full', note: '选择B或C链路' }
-        ]
+        note: '完成协议解析与软件内部处理'
       },
       {
         id: 'a-forward',
@@ -623,15 +642,11 @@ export class AppComponent implements OnInit {
         weight: 0.88,
         status: 'normal',
         layout: 'nested',
-        note: '业务规则、任务编排、异常兜底',
-        children: [
-          { id: 'b-rule', name: '业务规则', weight: 0.86, status: 'normal', layout: 'full', note: '规则计算' },
-          { id: 'b-compose', name: '任务编排', weight: 0.79, status: 'normal', layout: 'full', note: '业务组合' }
-        ]
+        note: '异常兜底与软件内部处理'
       },
       {
         id: 'b-io',
-        name: 'IO处理层',
+        name: '异步调度层',
         weight: 0.66,
         status: 'normal',
         layout: 'split',
@@ -641,7 +656,7 @@ export class AppComponent implements OnInit {
           { id: 'b-async-io', name: '异步IO', weight: 0.72, status: 'normal', layout: 'full', note: '事件投递' }
         ]
       },
-      { id: 'b-store', name: '持久化层', weight: 0.58, status: 'normal', layout: 'full', note: '落库、索引、缓存同步' }
+      { id: 'b-store', name: '块层', weight: 0.58, status: 'normal', layout: 'full', note: '落盘、缓存同步' }
     ];
   }
 
